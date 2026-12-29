@@ -69,14 +69,13 @@ final class Updater {
     }
 
     private func update() {
-        guard !isUpdating, let script = Bundle.main.url(forResource: "install", withExtension: "sh")
-        else { return }
+        guard !isUpdating else { return }
         isUpdating = true
         showUpdating()
         UserDefaults.standard.set(AppInfo.version, forKey: Self.oldVersion)
         Task {
             do {
-                try await Self.run(script)
+                try await Self.run(Bundle.main.url(forResource: "install", withExtension: "sh"))
             } catch {
                 UserDefaults.standard.removeObject(forKey: Self.oldVersion)
                 log.error("not updated: \(error.localizedDescription, privacy: .public)")
@@ -109,7 +108,11 @@ final class Updater {
     }
 
     /// When the script fails, its last line says why. When it works, it quits this app before it ends.
-    static func run(_ script: URL) async throws {
+    static func run(_ script: URL?) async throws {
+        // An app that is moved while it runs still knows only its old place.
+        guard let script, FileManager.default.fileExists(atPath: script.path) else {
+            throw Failure(errorDescription: "Norm is in another folder now. Quit it, open it again and try again.")
+        }
         let output = FileManager.default.temporaryDirectory.appending(path: "\(AppInfo.id).update.txt")
         try Data().write(to: output)
         let process = Process()

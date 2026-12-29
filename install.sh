@@ -56,7 +56,7 @@ main() {
 	app=$HOME/Applications/Norm.app
 	# Moved by hand: a second copy next to it would only confuse. $NORM_APP is the Norm that runs this script.
 	for moved in /Applications/Norm.app "${NORM_APP:-}"; do
-		if [ "$(info "$moved" CFBundleIdentifier)" = "$id" ] && [ -w "$(dirname "$moved")" ]; then
+		if [ "$(info "$moved" CFBundleIdentifier)" = "$id" ] && [ -w "$moved" ] && [ -w "$(dirname "$moved")" ]; then
 			app=$moved
 		fi
 	done
@@ -78,7 +78,8 @@ main() {
 
 	# The old Norm saves the usual levels when it quits, so the new one must not start before that.
 	# -a: when Norm runs this script, it is an ancestor, and pkill leaves those out.
-	old="^$app/Contents/MacOS/Norm"
+	# sed: pkill takes a pattern, and a folder can have a name like "Tools (old)".
+	old="^$(printf '%s' "$app" | sed 's/[][\.*^$()+?{}|]/\\&/g')/Contents/MacOS/Norm"
 	pkill -a -f "$old" || true
 	for _ in 1 2 3 4 5 6 7 8 9 10; do
 		pgrep -a -f "$old" >/dev/null || break
