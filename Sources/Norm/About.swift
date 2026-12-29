@@ -21,7 +21,6 @@ struct AboutView: View {
                     }
                     .foregroundStyle(.secondary)
                     HStack(spacing: 16) {
-                        // Left as is: the first release adds CHANGELOG.md. Until then, only Norm Dev has this link.
                         Link("Changelog", destination: project.appending(path: "blob/main/CHANGELOG.md"))
                         Link("Source Code", destination: project)
                         Link("Report a Problem", destination: project.appending(path: "issues"))
