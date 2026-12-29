@@ -54,10 +54,12 @@ main() {
 		fail "Norm $version needs macOS $needs or later. This Mac has macOS $has."
 
 	app=$HOME/Applications/Norm.app
-	# Moved there by hand: a second copy next to it would only confuse.
-	if [ "$(info /Applications/Norm.app CFBundleIdentifier)" = "$id" ] && [ -w /Applications ]; then
-		app=/Applications/Norm.app
-	fi
+	# Moved by hand: a second copy next to it would only confuse. $NORM_APP is the Norm that runs this script.
+	for moved in /Applications/Norm.app "${NORM_APP:-}"; do
+		if [ "$(info "$moved" CFBundleIdentifier)" = "$id" ] && [ -w "$(dirname "$moved")" ]; then
+			app=$moved
+		fi
+	done
 	options=
 	if [ -e "$app" ]; then
 		# Left as is: a Norm built before the first release (ID local.norm) stops here too. It was never released.

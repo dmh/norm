@@ -11,9 +11,10 @@ private func run(_ script: String) async throws {
     try await Updater.run(file)
 }
 
+/// One test for both, because every run writes to the same file.
 @MainActor
-@Test func aFailedUpdateSaysWhyInItsLastLine() async throws {
-    try await run("echo fine")
+@Test func theScriptKnowsWhereNormIsAndSaysWhyItFails() async throws {
+    try await run("[ \"$NORM_APP\" = '\(Bundle.main.bundlePath)' ]")
     let error = await #expect(throws: (any Error).self) {
         try await run("echo Downloading; echo 'No connection.' >&2; exit 1")
     }

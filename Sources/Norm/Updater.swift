@@ -115,6 +115,8 @@ final class Updater {
         let process = Process()
         process.executableURL = URL(filePath: "/bin/sh")
         process.arguments = [script.path]
+        // So that it replaces this Norm, wherever it is.
+        process.environment = ProcessInfo.processInfo.environment.merging(["NORM_APP": Bundle.main.bundlePath]) { $1 }
         // A file, not a pipe: a pipe breaks when this app quits, and that would stop the script halfway.
         process.standardOutput = try FileHandle(forWritingTo: output)
         process.standardError = process.standardOutput
