@@ -18,7 +18,7 @@
 
 ## Privacy and security
 
-Norm never sends what it measures: no account, no tracking, no ads. It needs no permission.
+Norm never sends what it measures: no account, no tracking, no ads. It needs no permission to measure.
 
 - **Saved on your Mac:** how busy the CPU and the GPU were in each minute, for the last 168 hours of use.
 - **Internet:** only when you choose "Check for Updates…". GitHub then sees your IP address and your versions of Norm
@@ -94,9 +94,11 @@ Click an icon to open its menu. While it is open, it is up to date every second.
 - **The first lines** say if all is normal, and what helps if it isn't. The number is how busy the whole CPU or GPU is,
   or how much memory is free.
 - **The graph** shows the last 5 minutes. The dashed line is your usual level.
-- **The apps** are the five that use the most. Together with "All others", they add up to the number at the top.
+- **The apps** are the five that use the most. In the menus of the CPU and the GPU, they add up to the number at the top,
+  together with "All others".
 - **The small gray line** under an app shows the largest programs that run in it. "Ended programs" are already done.
-- **macOS** is everything that belongs to macOS and isn't an app, like "drawing windows" or "Spotlight".
+- **macOS** is everything that belongs to macOS and isn't an app, like "drawing windows" or "Spotlight". The menu of the
+  memory shows it only when one of its parts uses 1 GB or more.
 - **The colored bar** is all the memory of your Mac. The list below it explains the colors.
 - **The check mark** means that Norm starts when you log in. Click "Start at Login" to turn it on or off.
 
@@ -150,7 +152,7 @@ first lines, each menu goes on as in the pictures above.
   </tr>
   <tr>
     <td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/states/cpu-hot-dark.png"><img src="docs/states/cpu-hot-light.png" width="300" alt="Your Mac is hot, 94%"></picture></td>
-    <td>macOS slows the CPU down to cool it. This message comes before all others.</td>
+    <td>macOS slows the CPU down to cool it. This message comes before all others. Its dot is orange or red, but the icon only shows how busy the CPU is.</td>
     <td>Quit the apps that use the most, if you don't need them now.</td>
   </tr>
   <tr>
@@ -312,7 +314,7 @@ quarters of it are 60%, so red starts at 80%.
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/states/memory-little-dark.png">
-    <img src="docs/states/memory-little-light.png" width="380" alt="The colored bar in the menu of the memory, and its list with nine sizes">
+    <img src="docs/states/memory-little-light.png" width="380" alt="The colored bar in the menu of the memory, and the list of its parts with their sizes">
   </picture>
 </p>
 
