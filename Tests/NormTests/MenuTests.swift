@@ -61,6 +61,39 @@ private func status(_ state: LoadState) -> Status {
 }
 
 @MainActor
+@Test func theHeatComesBeforeAllOtherMessages() {
+    let stuck = StuckApp(app: "/System/Applications/Mail.app", since: Date(timeIntervalSinceNow: -180))
+    var state = LoadState(load: 0.5, busyness: .busy, busySince: Date(), history: measured, stuck: stuck)
+    state.thermal = .fair
+    #expect(status(state).title == "Busier than usual")
+    state.thermal = .serious
+    #expect(status(state).title == "Your Mac is hot")
+    #expect(status(state).color == .systemOrange)
+    state.busyness = .veryBusy
+    #expect(status(state).color == .systemRed)
+
+    state = LoadState(thermal: .critical)
+    #expect(status(state).title == "Your Mac is hot")
+    #expect(status(state).color == .systemRed)
+}
+
+@MainActor
+@Test func theAppsAddUpToTheNumberAtTheTop() {
+    let menu = LoadMenu("CPU", color: .systemBlue, finder: AppFinder())
+    func lastRow(_ apps: [String]) -> RowView? {
+        menu.state = LoadState(
+            load: 0.47, history: measured, apps: apps.map { AppUse(app: "/System/Applications/\($0).app", amount: 0.02) })
+        menu.refresh()
+        return menu.menu.items.filter { !$0.isHidden }.compactMap { $0.view as? RowView }.last
+    }
+    // The sixth app has no line of its own.
+    let others = lastRow(["Mail", "Photos", "Music", "Notes", "Calendar", "Maps"])
+    #expect(others?.text == "All others")
+    #expect(others?.detail == share(0.37))
+    #expect(lastRow([])?.text == "No app uses the CPU now")
+}
+
+@MainActor
 @Test func theMemoryAdviceIsForAnAppThatPeopleCanQuit() {
     let menu = MemoryMenu(finder: AppFinder())
     let stats = MemoryStats(
