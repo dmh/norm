@@ -55,6 +55,7 @@ main() {
 
 	app=$HOME/Applications/Norm.app
 	# Moved by hand: a second copy next to it would only confuse. $NORM_APP is the Norm that runs this script.
+	# Left as is: the Norm of another user can't be replaced. This user gets a new one, and it quits the other one.
 	for moved in /Applications/Norm.app "${NORM_APP:-}"; do
 		if [ "$(info "$moved" CFBundleIdentifier)" = "$id" ] && [ -w "$moved" ] && [ -w "$(dirname "$moved")" ]; then
 			app=$moved
