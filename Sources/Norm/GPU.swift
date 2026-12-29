@@ -5,7 +5,6 @@ import IOKit
 struct GPUStats {
     var load: Double
     var memory: Double  // bytes of memory the GPU holds
-    var restarts: Int  // how often macOS restarted the GPU after a hang, since the Mac started
 }
 
 final class GPUSampler {
@@ -17,8 +16,7 @@ final class GPUSampler {
             else { return }
             let reading = GPUStats(
                 load: busy.doubleValue / 100,
-                memory: (stats["In use system memory"] as? NSNumber)?.doubleValue ?? 0,
-                restarts: (stats["recoveryCount"] as? NSNumber)?.intValue ?? 0)
+                memory: (stats["In use system memory"] as? NSNumber)?.doubleValue ?? 0)
             if reading.load >= busiest?.load ?? 0 { busiest = reading }
         }
         return busiest

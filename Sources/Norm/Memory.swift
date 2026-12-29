@@ -4,27 +4,16 @@ import Darwin
 /// The GB of Activity Monitor and About This Mac.
 let gigabyte = 1_073_741_824.0
 
-/// The pressure macOS reports already counts free memory, the swap rate, wired memory and
-/// cached files, so swap needs no rule of its own.
-enum MemoryStatus {
-    case fine
-    case tight
-    case slow
+/// The "Memory Pressure" of Activity Monitor, with its words. macOS already counts free memory, the swap rate, wired memory
+/// and cached files in it, so swap needs no rule of its own.
+enum MemoryPressure {
+    case normal, warning, critical
 
     var color: NSColor {
         switch self {
-        case .fine: .systemGreen
-        case .tight: .systemOrange
-        case .slow: .systemRed
-        }
-    }
-
-    /// Activity Monitor's word for it.
-    var word: String {
-        switch self {
-        case .fine: "Normal"
-        case .tight: "Warning"
-        case .slow: "Critical"
+        case .normal: .systemGreen
+        case .warning: .systemOrange
+        case .critical: .systemRed
         }
     }
 }
@@ -39,17 +28,14 @@ struct MemoryStats {
     var hardware: Double
     var cached: Double
     var unused: Double
-    var pressure: MemoryStatus
-    var pressureLevel: Double
-    // macOS packs memory before it swaps, so the disk wrote less than this.
+    var pressure: MemoryPressure
+    /// In the last minute. macOS packs memory before it swaps, so the disk wrote less than this.
     var swappedNow: Double
     var swapUsed: Double
 
     /// Activity Monitor's "Memory Used".
     var used: Double { apps + compressed + system + gpu + hardware }
     var free: Double { cached + unused }
-
-    var status: MemoryStatus { pressure }
 }
 
 final class MemorySampler {
@@ -98,20 +84,17 @@ final class MemorySampler {
         let cached = gb(info.external_page_count) + gb(info.purgeable_count)
         let unused = max(gb(info.free_count) - gb(info.speculative_count), 0)
         let system = max(total - hardware - apps - compressed - gpu - cached - unused, 0)
-        // Apple doesn't say how Activity Monitor gets the height of its pressure
-        // graph: this level can differ from it. The color is the same pressure.
-        let available = Double(sysctlInt("kern.memorystatus_level") ?? 100) / 100
         return MemoryStats(
             total: total, apps: apps, compressed: compressed, system: system, gpu: gpu,
-            hardware: hardware, cached: cached, unused: unused, pressure: pressure(),
-            pressureLevel: min(max(1 - available, 0), 1), swappedNow: swapped, swapUsed: swapUsed())
+            hardware: hardware, cached: cached, unused: unused, pressure: pressure(), swappedNow: swapped,
+            swapUsed: swapUsed())
     }
 
-    private func pressure() -> MemoryStatus {
+    private func pressure() -> MemoryPressure {
         switch sysctlInt("kern.memorystatus_vm_pressure_level") ?? 1 {
-        case 4...: .slow
-        case 2...: .tight
-        default: .fine
+        case 4...: .critical
+        case 2...: .warning
+        default: .normal
         }
     }
 

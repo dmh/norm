@@ -62,7 +62,3 @@ func sysctlInt(_ name: String) -> Int? {
     var size = MemoryLayout<Int32>.size
     return sysctlbyname(name, &value, &size, nil, 0) == 0 ? Int(value) : nil
 }
-
-func percent(_ share: Double) -> String {
-    "\(Int((share * 100).rounded()))%"
-}

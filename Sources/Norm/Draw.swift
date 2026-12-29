@@ -1,4 +1,5 @@
 import AppKit
+import NormCore
 
 private let steps = 6
 private let stepHeight: CGFloat = 2
@@ -13,7 +14,7 @@ private var performanceColor: NSColor { .systemBlue }
 private var offColor: NSColor { .labelColor.withAlphaComponent(0.18) }
 
 func renderCPU(
-    _ load: CPULoad?, efficiencyCores: Int, height: CGFloat, tint: NSColor? = nil
+    _ load: CPULoad?, efficiencyCores: Int, busyness: Busyness = .normal, height: CGFloat
 ) -> NSImage {
     let litSteps = cpuSteps(load)
     let efficiency = efficiencyCores < litSteps.count ? efficiencyCores : 0
@@ -25,7 +26,7 @@ func renderCPU(
         for (index, lit) in litSteps.enumerated() {
             let base = index < efficiency ? efficiencyColor : performanceColor
             for step in 0..<steps {
-                (step < lit ? tint ?? stepColor(step, base) : offColor).setFill()
+                (step < lit ? busyness.color(normal: stepColor(step, base)) : offColor).setFill()
                 NSRect(
                     x: xs[index], y: bottom + CGFloat(step) * (stepHeight + stepGap),
                     width: columnWidth, height: stepHeight
@@ -36,7 +37,7 @@ func renderCPU(
     }
 }
 
-/// The block is drawn again only when one of these numbers changes.
+/// The icon is drawn again only when one of these numbers changes.
 func cpuSteps(_ load: CPULoad?) -> [Int] {
     let cores = load?.cores ?? Array(repeating: 0, count: ProcessInfo.processInfo.processorCount)
     return cores.map { Int((min(max($0, 0), 1) * Double(steps)).rounded()) }
