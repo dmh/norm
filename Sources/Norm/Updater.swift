@@ -230,7 +230,11 @@ private struct ChangesView: View {
         }
     }
 
+    /// Links can't be clicked: only the app is signed, not this text, so they could be from somebody who
+    /// stole the GitHub account.
     private func markdown(_ text: String) -> AttributedString {
-        (try? AttributedString(markdown: text)) ?? AttributedString(text)
+        var result = (try? AttributedString(markdown: text)) ?? AttributedString(text)
+        result.link = nil
+        return result
     }
 }
