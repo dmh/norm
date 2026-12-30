@@ -91,7 +91,7 @@ extension Pictures {
         }
     }
 
-    private func draw(
+    func draw(
         _ name: String, _ size: NSSize, scale: CGFloat, corners: CGFloat = 0, _ drawing: (NSRect) -> Void
     ) throws {
         let rect = NSRect(origin: .zero, size: size)

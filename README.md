@@ -5,25 +5,63 @@
 <h1 align="center">Norm</h1>
 
 <p align="center">
-  Get to know what is normal on your Mac, and spot what is not.<br>
-  A small, free menu bar app for macOS: the CPU, the GPU and the free memory.
+  <b>The system monitor for Mac that you don't have to watch.</b><br>
+  Norm learns what is normal on your Mac, and shows you when something is not. It is free and open source.
+</p>
+
+**Shows what is not normal.** Most of the time your Mac is fine, and you don't need numbers for that. Norm asks for your
+attention only when the CPU, the GPU or the memory is not normal: then its icon turns orange or red.
+
+**Learns what is normal for you.** Some Macs are busy all day, others almost never. Norm learns how busy yours usually
+is, and tells you when it is clearly busier than that.
+
+**Small and simple.** Three small icons, and one short menu for each: what is going on, and which apps use the most.
+There is nothing to set up, and there are no extra features.
+
+**Easy on the battery.** Norm itself uses less than 1% of the CPU. On battery it measures less often, and while the
+screen is off it stops.
+
+**Private.** What Norm measures stays on your Mac. There is no account, no tracking and no ads.
+
+<p align="center">
+  <b>Normal.</b> You don't have to look.
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/normal-dark.png">
+    <img src="docs/normal-light.png" width="400" alt="The three icons of Norm in the menu bar, in their normal colors">
+  </picture>
+</p>
+
+<p align="center">
+  <b>Not normal.</b> Click the orange icon to see which app it is.
 </p>
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/cpu-dark.png">
-    <img src="docs/cpu-light.png" width="400" alt="The three icons of Norm in the menu bar, and the open menu of the CPU: it is busier than usual, and Photos uses the most">
+    <img src="docs/cpu-light.png" width="400" alt="The icon of the CPU is orange, and its menu is open: the CPU is busier than usual, and Photos uses the most">
   </picture>
 </p>
 
 ## Privacy and security
 
-Norm never sends what it measures: no account, no tracking, no ads. It needs no permission to measure.
+### What Norm keeps
 
-- **Saved on your Mac:** how busy the CPU and the GPU were in each minute, for the last 168 hours of use.
-- **Internet:** only when you choose "Check for Updates…". GitHub then sees your IP address and your versions of Norm
-  and macOS.
-- **Updates:** Norm installs only releases with the author's signature.
+| What | Where | Until |
+|---|---|---|
+| **Your usual level:** how busy the CPU and the GPU were in each minute, for the last 168 hours of use | In a settings file on your Mac | You [delete it](#remove-norm) |
+| **The graphs and the lists of apps:** the last 5 minutes | In memory (RAM) | You quit Norm, or the screen turns off |
+
+### What Norm never does
+
+- **Send what it measures.** The numbers and the names of your apps stay on your Mac.
+- **Go online by itself.** It does so only when you check for updates. GitHub then sees your IP address and your
+  versions of Norm and macOS.
+- **Ask for a permission.** It needs none to measure.
+- **Quit your apps.** It only shows which ones use the most, and you decide what to do.
+- **Install an update without the author's signature,** even if somebody steals this GitHub account.
 
 ## Install
 
@@ -39,7 +77,7 @@ Now you have three new icons in the menu bar. To move one, hold <kbd>Command</kb
 
 ## The three icons
 
-They are always in the menu bar. Their colors tell you if all is normal.
+They are always in the menu bar. You don't have to read them: their colors tell you if all is normal.
 
 <table>
   <tr>
@@ -360,6 +398,7 @@ the same, but they show it in different ways. So the numbers can be different, a
 
 | You want to know | In Norm | In Activity Monitor |
 |---|---|---|
+| Is my Mac busier than usual? | The icon turns orange or red | It doesn't tell you |
 | How busy is the whole CPU? | The number at the top of the menu | "System" and "User" at the bottom of the window, added together |
 | How much of the CPU does an app use? For example, it fills 3 of 12 cores:<br><picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/cpu-three-cores-dark.png"><img src="docs/icons/cpu-three-cores-light.png" width="144" alt="CPU icon with 3 full columns of 12"></picture> | **25%**, because 3 is a quarter of 12. The whole CPU is 100% | **300%**, because each full core counts as 100%. The whole CPU is 1200% |
 | Which app is it? | One line for each app, with everything that belongs to it | One line for each process. An app like Safari can have many of them |

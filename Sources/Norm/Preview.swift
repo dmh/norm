@@ -16,6 +16,7 @@ func writePreview(to folder: String) async throws {
     for (name, look) in [("light", NSAppearance.Name.aqua), ("dark", .darkAqua)] {
         let pictures = Pictures(folder: folder, end: "-\(name).png", look: look)
         try pictures.saveDrawings()
+        try pictures.saveNormal()
         try await pictures.saveMenus()
         try await pictures.save("help", HelpView(close: {}))
         try await pictures.save(
@@ -49,16 +50,30 @@ struct Pictures {
 
 @available(macOS 26.0, *)
 extension Pictures {
-    /// Each menu opens only once and shows one state after the other: that is faster, and an open menu disturbs whoever
-    /// uses the Mac.
-    fileprivate func saveMenus() async throws {
-        let finder = AppFinder()
-        // The icons of the two other menus in the wide picture.
-        let normal = [
+    private var normalIcons: [NSImage] {
+        [
             renderCPU(CPUExample.normal.load, efficiencyCores: 4, height: MenuBar.iconHeight),
             gpuIcon(GPUExample.normal.state),
             renderMemoryNumber(MemoryExample.normal.stats, height: MenuBar.iconHeight),
         ]
+    }
+
+    /// As wide as "cpu", because the README shows one below the other.
+    fileprivate func saveNormal() throws {
+        let icons = normalIcons
+        let size = NSSize(width: MenuSize.width + 2 * Desktop.margin, height: MenuBar.height)
+        try draw("normal", size, scale: 4, corners: 12) { rect in
+            MenuBar.drawDesktop(in: rect)
+            MenuBar.draw(
+                icons, xs: MenuBar.xs(icons, from: Desktop.margin + 8), clockEnd: rect.maxX - 16, in: rect)
+        }
+    }
+
+    /// Each menu opens only once and shows one state after the other: that is faster, and an open menu disturbs whoever
+    /// uses the Mac.
+    fileprivate func saveMenus() async throws {
+        let finder = AppFinder()
+        let normal = normalIcons  // the other two are next to the menu in "cpu"
 
         let cpu = LoadMenu("CPU", color: .systemBlue, finder: finder)
         try await photograph(cpu, icons: normal, open: 0) { shot in
