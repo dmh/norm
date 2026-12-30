@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/icon.png" width="110" alt="Norm icon: four bars, and one of them is above a dashed line">
+  <img src="docs/icon.png" width="110" alt="Norm icon: a black spirit level with a green glass tube, and the bubble is not in the middle">
 </p>
 
 <h1 align="center">Norm</h1>

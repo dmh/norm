@@ -1,9 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
-  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2CC3AE"/><stop offset="1" stop-color="#0B6F7E"/></linearGradient></defs>
-  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#bg)"/>
-  <rect x="232" y="252" width="560" height="560" rx="72" fill="#063F49" fill-opacity=".45"/>
-  <rect x="232" y="232" width="560" height="560" rx="72" fill="#FFFFFF"/>
-  <g fill="#93D5CC"><rect x="308" y="592" width="84" height="124" rx="24"/><rect x="416" y="520" width="84" height="196" rx="24"/><rect x="632" y="560" width="84" height="156" rx="24"/></g>
-  <rect x="524" y="308" width="84" height="408" rx="24" fill="#FFC93C"/>
-  <path d="M296 460H728" fill="none" stroke="#0A3F4A" stroke-width="20" stroke-linecap="round" stroke-dasharray="36 36"/>
+  <!-- `sips` ignores a blur on a group and draws one in a rotated group in the wrong place, so every shape has its own
+       shadow, and the shadow of the tool has no `rotate`. -->
+  <defs>
+    <clipPath id="tile"><path d="M384.3 100H639.7C721.5 100 768.3 100 806.5 113.9C854.7 131.5 892.5 169.4 910.1 217.5C924 255.7 924 302.5 924 384.3V639.7C924 721.5 924 768.3 910.1 806.5C892.5 854.7 854.7 892.5 806.5 910.1C768.3 924 721.5 924 639.7 924H384.3C302.5 924 255.7 924 217.5 910.1C169.4 892.5 131.5 854.7 113.9 806.5C100 768.3 100 721.5 100 639.7V384.3C100 302.5 100 255.7 113.9 217.5C131.5 169.4 169.4 131.5 217.5 113.9C255.7 100 302.5 100 384.3 100Z"/></clipPath>
+    <clipPath id="body"><path d="M-64 405L1027 232L1088 619L-3 792Z"/></clipPath>
+    <filter id="far" x="-20%" y="-40%" width="140%" height="200%"><feGaussianBlur stdDeviation="24"/></filter>
+    <filter id="near" x="-20%" y="-40%" width="140%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+    <!-- `make dev` turns these two colors into orange. -->
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9EDF0"/><stop offset="1" stop-color="#CBD3D9"/></linearGradient>
+    <linearGradient id="cover" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3C444C"/><stop offset="1" stop-color="#1F252B"/></linearGradient>
+    <linearGradient id="liquid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4F25C"/><stop offset=".5" stop-color="#B9DE2C"/><stop offset="1" stop-color="#7FB51B"/></linearGradient>
+    <linearGradient id="bubble" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF"/><stop offset="1" stop-color="#E3F39A"/></linearGradient>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="1024" height="1024" fill="url(#ground)"/>
+    <path fill="#1C2A36" fill-opacity=".55" filter="url(#far)" d="M-64 435L1027 262L1088 649L-3 822Z"/>
+    <path fill="#000" fill-opacity=".4" filter="url(#near)" d="M-64 415L1027 242L1088 627L-3 800Z"/>
+    <!-- a spirit level that isn't level: the bubble is out of the two lines -->
+    <g transform="rotate(-9 512 512)">
+      <rect x="-40" y="316" width="1104" height="392" fill="url(#cover)"/>
+      <path fill="#FFF" fill-opacity=".14" d="M-40 316H1064V322H-40Z"/>
+      <rect x="206" y="386" width="612" height="252" rx="126" fill="#12171B"/>
+      <path fill="none" stroke="#FFF" stroke-opacity=".14" stroke-width="6" stroke-linecap="round" d="M336 640H688"/>
+      <rect x="228" y="408" width="568" height="208" rx="104" fill="url(#liquid)"/>
+      <rect x="590" y="432" width="184" height="134" rx="66" fill="#4F7A08" fill-opacity=".3"/>
+      <rect x="592" y="428" width="180" height="128" rx="64" fill="url(#bubble)"/>
+      <path fill="#1F252B" d="M402 408H420V616H402ZM562 408H580V616H562Z"/>
+      <path fill="none" stroke="#FFF" stroke-opacity=".65" stroke-width="16" stroke-linecap="round" d="M322 436H382M440 436H542"/>
+    </g>
+    <!-- the edge of the icon, light on the dark tool: without it, a dark page cuts the icon in two -->
+    <g clip-path="url(#body)"><path fill="none" stroke="#FFF" stroke-opacity=".34" stroke-width="10" d="M384.3 100H639.7C721.5 100 768.3 100 806.5 113.9C854.7 131.5 892.5 169.4 910.1 217.5C924 255.7 924 302.5 924 384.3V639.7C924 721.5 924 768.3 910.1 806.5C892.5 854.7 854.7 892.5 806.5 910.1C768.3 924 721.5 924 639.7 924H384.3C302.5 924 255.7 924 217.5 910.1C169.4 892.5 131.5 854.7 113.9 806.5C100 768.3 100 721.5 100 639.7V384.3C100 302.5 100 255.7 113.9 217.5C131.5 169.4 169.4 131.5 217.5 113.9C255.7 100 302.5 100 384.3 100Z"/></g>
+    <path fill="none" stroke="#000" stroke-opacity=".13" stroke-width="6" d="M384.3 100H639.7C721.5 100 768.3 100 806.5 113.9C854.7 131.5 892.5 169.4 910.1 217.5C924 255.7 924 302.5 924 384.3V639.7C924 721.5 924 768.3 910.1 806.5C892.5 854.7 854.7 892.5 806.5 910.1C768.3 924 721.5 924 639.7 924H384.3C302.5 924 255.7 924 217.5 910.1C169.4 892.5 131.5 854.7 113.9 806.5C100 768.3 100 721.5 100 639.7V384.3C100 302.5 100 255.7 113.9 217.5C131.5 169.4 169.4 131.5 217.5 113.9C255.7 100 302.5 100 384.3 100Z"/>
+  </g>
 </svg>
