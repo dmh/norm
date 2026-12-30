@@ -49,6 +49,9 @@ screen is off it stops.
 
 ### What Norm keeps
 
+<!-- Left as is: after a switch back from another user, the graphs and the lists go sooner. The table names the longest
+     time. -->
+
 | What | Where | Until |
 |---|---|---|
 | **Your usual level:** how busy the CPU and the GPU were in each minute, for the last 168 hours of use | In a settings file on your Mac | You [delete it](#remove-norm) |
