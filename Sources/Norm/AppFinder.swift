@@ -41,7 +41,7 @@ final class AppFinder {
                 }
                 let ended = amount - pids.reduce(0) { $0 + (own[$1] ?? 0) }
                 if ended > amount / 100, pids.allSatisfy({ isOpen($0, in: reading) }) {
-                    use.programs["ended programs", default: 0] += ended
+                    use.programs["short tasks", default: 0] += ended
                 }
             }
             uses[group.app] = use

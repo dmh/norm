@@ -26,7 +26,7 @@ import Testing
 
     let own = after.ownCPU.reduce(into: [:]) { $0[$1.key] = Double($1.value - (before.ownCPU[$1.key] ?? 0)) / 1e9 }
     let app = try #require(AppFinder().apps(byGroup: [group: used], own: own, in: after).first)
-    #expect(app.programs["ended programs", default: 0] > ofProgram * 0.9)
+    #expect(app.programs["short tasks", default: 0] > ofProgram * 0.9)
 }
 
 @Test func theNumbersOfMacOSAreOpen() throws {

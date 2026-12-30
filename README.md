@@ -96,7 +96,8 @@ Click an icon to open its menu. While it is open, it is up to date every second.
 - **The graph** shows the last 5 minutes. The dashed line is your usual level.
 - **The apps** are the five that use the most. In the menus of the CPU and the GPU, they add up to the number at the top,
   together with "All others".
-- **The small gray line** under an app shows the largest programs that run in it. "Ended programs" are already done.
+- **The small gray line** under an app shows the largest programs that run in it. "Short tasks" are programs that have
+  already ended.
 - **macOS** is everything that belongs to macOS and isn't an app, like "drawing windows" or "Spotlight". The menu of the
   memory shows it only when one of its parts uses 1 GB or more.
 - **The colored bar** is all the memory of your Mac. The list below it explains the colors.

@@ -68,7 +68,7 @@ enum CPUExample: String, CaseIterable {
         }
         let photos = AppUse(app: ExampleApp.photos, amount: 0.392)
         let terminal = AppUse(
-            app: ExampleApp.terminal, amount: 0.861, programs: ["ended programs": 0.482, "node": 0.291])
+            app: ExampleApp.terminal, amount: 0.861, programs: ["short tasks": 0.482, "node": 0.291])
 
         switch self {
         case .normal: return state(0.08)
