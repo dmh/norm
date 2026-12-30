@@ -49,13 +49,13 @@ screen is off it stops.
 
 ### What Norm keeps
 
-<!-- Left as is: after a switch back from another user, the graphs and the lists go sooner. The table names the longest
-     time. -->
+<!-- The table names the longest time. After a stop (the screen was off, or another user worked), the graphs and lists
+     start again, but a closed menu keeps what it last showed until it opens again. -->
 
 | What | Where | Until |
 |---|---|---|
 | **Your usual level:** how busy the CPU and the GPU were in each minute, for the last 168 hours of use | In a settings file on your Mac | You [delete it](#remove-norm) |
-| **The graphs** of the last 5 minutes, and **the lists of apps** of the last 30 seconds | In memory (RAM) | You quit Norm, or the screen turns on again |
+| **The graphs** of the last 5 minutes, and **the lists of apps** of the last 30 seconds | In memory (RAM) | You quit Norm |
 
 ### What Norm never does
 
