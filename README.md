@@ -52,14 +52,14 @@ screen is off it stops.
 | What | Where | Until |
 |---|---|---|
 | **Your usual level:** how busy the CPU and the GPU were in each minute, for the last 168 hours of use | In a settings file on your Mac | You [delete it](#remove-norm) |
-| **The graphs and the lists of apps:** the last 5 minutes | In memory (RAM) | You quit Norm, or the screen turns off |
+| **The graphs** of the last 5 minutes, and **the lists of apps** of the last 30 seconds | In memory (RAM) | You quit Norm, or the screen turns on again |
 
 ### What Norm never does
 
 - **Send what it measures.** The numbers and the names of your apps stay on your Mac.
 - **Go online by itself.** It does so only when you check for updates. GitHub then sees your IP address and your
   versions of Norm and macOS.
-- **Ask for a permission.** It needs none to measure.
+- **Ask for a permission to measure.** It needs none.
 - **Quit your apps.** It only shows which ones use the most, and you decide what to do.
 - **Install an update without the author's signature,** even if somebody steals this GitHub account.
 
@@ -398,7 +398,7 @@ the same, but they show it in different ways. So the numbers can be different, a
 
 | You want to know | In Norm | In Activity Monitor |
 |---|---|---|
-| Is my Mac busier than usual? | The icon turns orange or red | It doesn't tell you |
+| Is my Mac clearly busier than usual? | The icon turns orange or red | It doesn't tell you |
 | How busy is the whole CPU? | The number at the top of the menu | "System" and "User" at the bottom of the window, added together |
 | How much of the CPU does an app use? For example, it fills 3 of 12 cores:<br><picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/cpu-three-cores-dark.png"><img src="docs/icons/cpu-three-cores-light.png" width="144" alt="CPU icon with 3 full columns of 12"></picture> | **25%**, because 3 is a quarter of 12. The whole CPU is 100% | **300%**, because each full core counts as 100%. The whole CPU is 1200% |
 | Which app is it? | One line for each app, with everything that belongs to it | One line for each process. An app like Safari can have many of them |
