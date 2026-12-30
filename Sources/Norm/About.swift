@@ -16,7 +16,7 @@ struct AboutView: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("\(AppInfo.name) \(AppInfo.version)").font(.headline)
                     Group {
-                        Text("CPU, GPU and memory in the menu bar. It never sends what it measures.")
+                        Text("Shows when your Mac is not normal. It never sends what it measures.")
                         if let copyright { Text(copyright) }
                     }
                     .foregroundStyle(.secondary)
