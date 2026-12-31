@@ -25,8 +25,9 @@
   - Norm itself uses less than 1% of the CPU.
   - On battery it measures less often, and while the screen is off it stops.
 
-- **Private.** 
-  - What Norm measures stays on your Mac. There is no account, no tracking and no ads.
+- **Private.**
+  - What Norm measures stays on your Mac.
+  - There is no account, no tracking and no ads.
 
 <p align="center">
   <b>Normal.</b> You don't have to look.
