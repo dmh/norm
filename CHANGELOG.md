@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.0 (2026-12-31)
+
+### Changed
+
+- **New app icon:** a spirit level, the tool that shows if something is straight. Its bubble is not in the middle, because Norm shows what is not normal.
+- **Clearer menus:** the small gray line under an app now says "short tasks" for programs that have already ended. Before, it said "ended programs".
+- **About Norm** now says what the app is for: it shows when your Mac is not normal.
+- **Safer updates:** you can't click links in the list of changes that you see before an update. Only the app has the author's signature, not that list.
+
 ## 0.1.0 Beta (2026-12-29)
 
 ### New
