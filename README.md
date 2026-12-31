@@ -9,19 +9,24 @@
   Norm learns what is normal on your Mac, and shows you when something is not. It is free and open source.
 </p>
 
-**Shows what is not normal.** Most of the time your Mac is fine, and you don't need numbers for that. Norm asks for your
-attention only when the CPU, the GPU or the memory is not normal: then its icon turns orange or red.
+- **Shows what is not normal.**
+  - Most of the time your Mac is fine, and you don't need numbers for that.
+  - Norm asks for your attention only when the CPU, the GPU or the memory is not normal: then its icon turns orange or red.
 
-**Learns what is normal for you.** Some Macs are busy all day, others almost never. Norm learns how busy yours usually
-is, and tells you when it is clearly busier than that.
+- **Learns what is normal for you.**
+  - Some Macs are busy all day, others almost never.
+  - Norm learns how busy yours usually is, and tells you when it is clearly busier than that.
 
-**Small and simple.** Three small icons, and one short menu for each: what is going on, and which apps use the most.
-There is nothing to set up, and there are no extra features.
+- **Small and simple.**
+  - Three small icons, and one short menu for each: what is going on, and which apps use the most.
+  - There is nothing to set up, and there are no extra features.
 
-**Easy on the battery.** Norm itself uses less than 1% of the CPU. On battery it measures less often, and while the
-screen is off it stops.
+- **Easy on the battery.**
+  - Norm itself uses less than 1% of the CPU.
+  - On battery it measures less often, and while the screen is off it stops.
 
-**Private.** What Norm measures stays on your Mac. There is no account, no tracking and no ads.
+- **Private.** 
+  - What Norm measures stays on your Mac. There is no account, no tracking and no ads.
 
 <p align="center">
   <b>Normal.</b> You don't have to look.
